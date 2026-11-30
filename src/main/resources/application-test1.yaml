@@ -1,0 +1,5 @@
+server:
+  port: 7770
+
+stub:
+  delete-delay-seconds: 2
