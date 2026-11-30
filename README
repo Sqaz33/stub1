@@ -1,0 +1,37 @@
+Требования:
+
+JDK 21 для сборки и запуска приложения.
+
+Команды java и javac в терминале должны использовать JDK 21.
+
+Проверка версии:
+java -version
+javac -version
+
+Если используется другая версия Java, выберать JDK 21 для текущего окна PowerShell:
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+
+Путь JAVA_HOME замените на каталог установленной JDK 21.
+
+сборка:
+.\mvnw.cmd clean package
+
+без теста:
+java -Xms2g -Xmx4g -jar dist/processing-stub.jar
+
+test1:
+java -Xms2g -Xmx4g -jar dist/processing-stub.jar --spring.profiles.active=test1
+
+test2:
+java -Xms2g -Xmx4g -jar dist/processing-stub.jar --spring.profiles.active=test2
+
+документация, бд, метрики, логи:
+Swagger UI: http://localhost:{port}/swagger-ui.html.
+OpenAPI JSON: http://localhost:{port}/v3/api-docs.
+H2 Console: http://localhost:{port}/h2-console.
+Проверка состояния: http://localhost:{port}/actuator/health.
+Метрики Micrometer: http://localhost:{port}/actuator/metrics.
+HTTP-метрики: http://localhost:{port}/actuator/metrics/http.server.requests.
+({port} заменить на порт текущего пресета)
+Логи вызовов всех трех методов: logs/stub-service.log.

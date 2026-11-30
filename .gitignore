@@ -22,7 +22,8 @@ target/
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
+/dist/*
+!/dist/processing-stub.jar
 /nbdist/
 /.nb-gradle/
 build/
@@ -31,3 +32,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+logs/
+*.log
+verification/results/
